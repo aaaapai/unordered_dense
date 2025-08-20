@@ -347,6 +347,7 @@ struct tuple_hash_helper {
     [[nodiscard]] ANKERL_UNORDERED_DENSE_DISABLE_UBSAN_UNSIGNED_INTEGER_CHECK static auto mix64(std::uint64_t state, std::uint64_t v)
         -> std::uint64_t {
         return detail::wyhash::mix(state + v, std::uint64_t{0x9ddfea08eb382d69});
+    }
 
     // Creates a buffer that holds all the data from each element of the tuple. If possible we memcpy the data directly. If
     // not, we hash the object and use this for the array. Size of the array is known at compile time, and memcpy is optimized
